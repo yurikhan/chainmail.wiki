@@ -1,2 +1,2 @@
-* [Architecture Decisions]
-* [Design Ideas]
+* [[Architecture Decisions]]
+* [[Design Ideas]]
