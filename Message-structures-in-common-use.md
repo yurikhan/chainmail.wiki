@@ -87,6 +87,8 @@
 
 ## Quirks
 
+### ATTxxxxx.html
+
 The `multipart/mixed` type represents an ordered sequence of parts [RFC 2046]. Their presentation is specified by the `Content-Disposition` header field [RFC 2183]: if `inline`, the part should be displayed automatically; if `attachment`, after explicit user request; if absent, at the MUA discretion.
 
 In particular, this permits sequences where an attachment is followed by an inline or unspecified part. It follows that such parts are to be displayed.
@@ -94,3 +96,15 @@ In particular, this permits sequences where an attachment is followed by an inli
 Apple Mail is known to originate such messages.
 
 Microsoft Exchange has a bug that causes all parts following the first attachment to also become attachments, named `ATT00001.htm` or `ATT00001.txt`, with sequentially increasing numbers. These should be treated as if `Content-Disposition` were absent.
+
+### `multipart/digest`
+
+A `multipart/digest` message is a container of several individual messages. The original intent was that MUAs would display such a container as a mailbox, allowing the user to interact with each message individually. Then something went horribly wrong…
+
+Thunderbird seems to treat each message in a digest as an attachment. To read a nested message, the user has to open the attachment.
+
+Apple Mail [did not support][1] digests as of 2008.
+
+[1]: https://discussions.apple.com/thread/1651387
+
+TODO: Subscribe to some list in digest mode and see how different clients handle it.
